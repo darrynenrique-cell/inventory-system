@@ -3,151 +3,325 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Small Store Inventory System</title>
+<title>Small Store Inventory</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#f6f7f9;--card:#fff;--text:#1d2330;--muted:#667085;--line:#e2e5ea;--accent:#2563eb;--warn:#c2410c;--warnbg:#ffedd5;--danger:#b91c1c}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151b;--card:#1b2029;--text:#e8ebf1;--muted:#9aa3b2;--line:#2c3340;--accent:#6b9bff;--warn:#fdba74;--warnbg:#3a2412;--danger:#f87171}}
-:root[data-theme="dark"]{--bg:#12151b;--card:#1b2029;--text:#e8ebf1;--muted:#9aa3b2;--line:#2c3340;--accent:#6b9bff;--warn:#fdba74;--warnbg:#3a2412;--danger:#f87171}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+--bg:#fff4dc;--card:#fffdf8;--text:#3b2a20;--muted:#8a7565;--line:#f0dfc4;--accent:#e4572e;--accent2:#2a9d8f;--gold:#f4b942;--warn:#a85a00;--warnbg:#ffecb8;--danger:#c0392b;--ok:#1f7a5c;--okbg:#d9f3e8;--shadow:0 2px 0 rgba(120,80,40,.12),0 8px 20px rgba(120,80,40,.08)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2b1f19;--card:#3a2b23;--text:#fbeedd;--muted:#c9b09a;--line:#51392d;--accent:#ff8a5c;--accent2:#5fd0c2;--gold:#f4b942;--warn:#fcd34d;--warnbg:#4d3910;--danger:#ff8b7b;--ok:#7ee0b5;--okbg:#1d4a39;--shadow:0 2px 0 rgba(0,0,0,.25)}}
+:root[data-theme="dark"]{--bg:#2b1f19;--card:#3a2b23;--text:#fbeedd;--muted:#c9b09a;--line:#51392d;--accent:#ff8a5c;--accent2:#5fd0c2;--gold:#f4b942;--warn:#fcd34d;--warnbg:#4d3910;--danger:#ff8b7b;--ok:#7ee0b5;--okbg:#1d4a39;--shadow:0 2px 0 rgba(0,0,0,.25)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4}
-main{max-width:880px;margin:0 auto;padding:16px}
-h1{font-size:1.4rem;margin:8px 0 14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat{text-align:center}.stat b{display:block;font-size:1.25rem}.stat span{color:var(--muted);font-size:.8rem}
-form{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-label{font-size:.78rem;color:var(--muted);display:flex;flex-direction:column;gap:3px}
-input,select,button{font:inherit;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
-button{background:var(--accent);color:#fff;border:0;cursor:pointer;font-weight:600}
-button.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
-button.small{padding:5px 10px;font-size:.85rem}
+body{margin:0;min-height:100%;background:var(--bg);background-image:radial-gradient(var(--line) 1.2px,transparent 1.2px);background-size:20px 20px;color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4}
+.awning{height:30px;background:repeating-linear-gradient(90deg,var(--accent) 0 32px,#fffaf0 32px 64px);border-radius:0 0 18px 18px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
+main{max-width:940px;margin:0 auto;padding:14px 14px 40px}
+header{display:flex;align-items:center;gap:12px;margin:10px 0 16px}
+header .logo{font-size:2.2rem}
+h1{font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:1.6rem;margin:0;line-height:1.1}
+header p{margin:2px 0 0;color:var(--muted);font-size:.85rem}
+header .sp{flex:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card h2{font-family:Fredoka,system-ui,sans-serif;font-weight:500;font-size:1.1rem;margin:0 0 10px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{border-radius:16px;padding:14px;color:#fff;box-shadow:var(--shadow)}
+.stat .ic{font-size:1.4rem}.stat b{display:block;font-family:Fredoka,system-ui,sans-serif;font-size:1.4rem;margin-top:2px}.stat span{font-size:.8rem;opacity:.92}
+.s1{background:linear-gradient(135deg,#e4572e,#f08a4b)}.s2{background:linear-gradient(135deg,#2a9d8f,#4cc3a8)}.s3{background:linear-gradient(135deg,#7b5ea7,#a78bd4)}.s4{background:linear-gradient(135deg,#d99a00,#f4b942)}
+form{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:700px){#addForm{grid-template-columns:repeat(3,1fr)}}
+label{font-size:.78rem;color:var(--muted);display:flex;flex-direction:column;gap:4px;font-weight:600}
+input,select,button,textarea{font:inherit;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--text)}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+button{background:var(--accent);color:#fff;border:0;cursor:pointer;font-weight:700;transition:transform .08s}
+button:active{transform:scale(.96)}
+button.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--line)}
+button.teal{background:var(--accent2);color:#fff}
+button.small{padding:6px 10px;font-size:.85rem;border-radius:8px}
 .full{grid-column:1/-1}
 .bar{display:flex;gap:8px;flex-wrap:wrap}.bar>*{flex:1;min-width:130px}
-.alert{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:10px;margin-bottom:14px;font-size:.9rem}
-.wrap{overflow-x:auto}
+.alert{background:var(--warnbg);color:var(--warn);border-radius:14px;padding:12px 14px;margin-bottom:16px;font-size:.9rem;border:1.5px dashed var(--gold)}
+.chip{display:inline-block;background:var(--card);border-radius:99px;padding:2px 10px;margin:3px 4px 0 0;font-size:.82rem;font-weight:600}
+.wrap{overflow-x:auto;margin-top:10px}
 table{width:100%;border-collapse:collapse;font-size:.9rem}
-th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
-th{color:var(--muted);font-weight:600;font-size:.78rem}
-.low td:nth-child(4){color:var(--warn);font-weight:700}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:700;font-size:.75rem;text-transform:uppercase;letter-spacing:.04em}
+tbody tr:hover{background:rgba(244,185,66,.12)}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:.82rem;background:var(--bg);padding:2px 6px;border-radius:6px}
+.tag{background:var(--okbg);color:var(--ok);border-radius:99px;padding:2px 10px;font-size:.78rem;font-weight:600}
+.qty{font-weight:800;font-size:1rem}
+.pill{border-radius:99px;padding:3px 10px;font-size:.75rem;font-weight:700}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.low{background:var(--warnbg);color:var(--warn)}.pill.out{background:var(--danger);color:#fff}
 .acts{display:flex;gap:4px}
-.msg{color:var(--danger);font-size:.85rem;min-height:1.1em;margin-top:6px}
+.msg{color:var(--danger);font-size:.85rem;min-height:1.1em;margin-top:8px}
+.empty{text-align:center;padding:26px 10px;color:var(--muted)}.empty .big{font-size:2.4rem}
+.chg{font-weight:800}.chg.up{color:var(--ok)}.chg.dn{color:var(--danger)}
+.overlay{position:fixed;inset:0;background:rgba(40,20,10,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.overlay[hidden]{display:none}
+.dlg{background:var(--card);border-radius:18px;padding:18px;width:100%;max-width:420px;max-height:90vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.dlg h3{font-family:Fredoka,system-ui,sans-serif;margin:0 0 12px}
+.dlg form{grid-template-columns:1fr 1fr}
+.dlg textarea{width:100%;height:150px;font-family:ui-monospace,Menlo,monospace;font-size:.78rem}
+.mact{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#3b2a20;color:#fff;padding:10px 18px;border-radius:99px;font-size:.9rem;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60;max-width:90%}
+#toast.on{opacity:1}
 </style>
 </head>
 <body>
+<div class="awning"></div>
 <main>
-<h1>Small Store Inventory System</h1>
+<header>
+  <div class="logo">🏪</div>
+  <div><h1>Small Store Inventory</h1><p>Your sari-sari store stock, sales and reorders</p></div>
+  <div class="sp"></div>
+  <button class="ghost small" id="theme" type="button" aria-label="Toggle light or dark theme">🌙</button>
+</header>
 
-<div class="card stats">
-  <div class="stat"><b id="sProducts">0</b><span>Products</span></div>
-  <div class="stat"><b id="sUnits">0</b><span>Units</span></div>
-  <div class="stat"><b id="sValue">₱0.00</b><span>Total value</span></div>
+<div class="stats">
+  <div class="stat s1"><div class="ic">📦</div><b id="sProducts">0</b><span>Products</span></div>
+  <div class="stat s2"><div class="ic">🧮</div><b id="sUnits">0</b><span>Units in stock</span></div>
+  <div class="stat s3"><div class="ic">💰</div><b id="sValue">₱0.00</b><span>Stock value</span></div>
+  <div class="stat s4"><div class="ic">🛒</div><b id="sSales">₱0.00</b><span>Today’s sales</span></div>
 </div>
 
 <div id="alerts"></div>
 
 <div class="card">
-  <b>Add product</b>
+  <h2>➕ Add product</h2>
   <form id="addForm">
-    <label>Code<input id="code" required maxlength="12"></label>
-    <label>Name<input id="name" required></label>
-    <label>Category<input id="cat" placeholder="General"></label>
-    <label>Price (₱)<input id="price" type="number" min="0" step="0.01" required></label>
-    <label>Quantity<input id="qty" type="number" min="0" step="1" required></label>
-    <label>Reorder level<input id="reorder" type="number" min="0" step="1" value="5" required></label>
+    <label>Code<input id="code" required maxlength="12" placeholder="e.g. NDL01"></label>
+    <label>Name<input id="name" required placeholder="e.g. Instant noodles"></label>
+    <label>Category<input id="cat" placeholder="General" list="catlist"><datalist id="catlist"></datalist></label>
+    <label>Price (₱)<input id="price" type="number" min="0" step="0.01" required inputmode="decimal"></label>
+    <label>Quantity<input id="qty" type="number" min="0" step="1" required inputmode="numeric"></label>
+    <label>Reorder level<input id="reorder" type="number" min="0" step="1" value="5" required inputmode="numeric"></label>
     <button class="full" type="submit">Add product</button>
   </form>
   <div class="msg" id="msg"></div>
 </div>
 
 <div class="card">
+  <h2>🧺 Products</h2>
   <div class="bar">
-    <input id="search" type="search" placeholder="Search name or code">
+    <input id="search" type="search" placeholder="🔍 Search name or code">
     <select id="filter"><option value="">All categories</option></select>
+    <select id="sort">
+      <option value="code">Sort: Code</option>
+      <option value="name">Sort: Name</option>
+      <option value="low">Sort: Lowest stock first</option>
+      <option value="value">Sort: Highest value</option>
+    </select>
     <button class="ghost" id="csv" type="button">Export CSV</button>
   </div>
-  <div class="wrap" style="margin-top:10px">
+  <div class="wrap">
     <table>
-      <thead><tr><th>Code</th><th>Name</th><th>Category</th><th>Qty</th><th>Price</th><th>Value</th><th>Stock</th></tr></thead>
+      <thead><tr><th>Code</th><th>Name</th><th>Category</th><th>Qty</th><th>Price</th><th>Value</th><th>Status</th><th>Actions</th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
   </div>
 </div>
 
 <div class="card">
-  <b>Recent stock movements</b>
+  <h2>🕒 Recent stock movements</h2>
   <div class="wrap"><table><tbody id="log"></tbody></table></div>
 </div>
 </main>
+
+<div class="overlay" id="modal" hidden>
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mT">
+    <h3 id="mT"></h3><div id="mB"></div>
+    <div class="mact"><button class="ghost" id="mNo" type="button">Cancel</button><button id="mYes" type="button">OK</button></div>
+  </div>
+</div>
+<div id="toast"></div>
 
 <script>
 var KEY = "inventory_v1";
 var data = { items: {}, history: [] };
 try { var s = localStorage.getItem(KEY); if (s) data = JSON.parse(s); } catch (e) {}
+if (!data.items) data.items = {};
+if (!data.history) data.history = [];
 function save() { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} }
 function $(id) { return document.getElementById(id); }
-function peso(n) { return "₱" + n.toFixed(2); }
-function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
-function log(code, change, note) {
-  data.history.unshift({ t: new Date().toLocaleString(), code: code, change: change, note: note });
-  data.history = data.history.slice(0, 30);
+function peso(n) { return "₱" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+var toastTimer;
+function toast(m) {
+  var t = $("toast"); t.textContent = m; t.className = "on";
+  clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.className = ""; }, 2200);
+}
+
+/* In-page dialog (browser alert/confirm/prompt don't work in hosted pages) */
+var onOk = null;
+function openModal(title, body, okText, ok, hideCancel) {
+  $("mT").textContent = title; $("mB").innerHTML = body; $("mYes").textContent = okText;
+  $("mNo").style.display = hideCancel ? "none" : ""; onOk = ok; $("modal").hidden = false;
+  var f = $("mB").querySelector("input,textarea"); if (f) { f.focus(); if (f.select) f.select(); } else $("mYes").focus();
+}
+function closeModal() { $("modal").hidden = true; onOk = null; }
+$("mNo").onclick = closeModal;
+$("mYes").onclick = function () { if (onOk && onOk() === false) return; closeModal(); };
+$("modal").addEventListener("click", function (e) { if (e.target === this) closeModal(); });
+document.addEventListener("keydown", function (e) {
+  if ($("modal").hidden) return;
+  if (e.key === "Escape") closeModal();
+  if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); $("mYes").click(); }
+});
+
+function log(code, change, note, amt) {
+  var it = data.items[code];
+  data.history.unshift({ ts: Date.now(), code: code, name: it ? it.name : "", change: change, note: note, amt: amt || 0 });
+  data.history = data.history.slice(0, 200);
 }
 
 $("addForm").addEventListener("submit", function (e) {
   e.preventDefault();
   var code = $("code").value.trim().toUpperCase();
+  var price = parseFloat($("price").value), qty = parseInt($("qty").value, 10), re = parseInt($("reorder").value, 10);
+  if (!code) { $("msg").textContent = "Please enter a product code."; return; }
   if (data.items[code]) { $("msg").textContent = "That product code already exists."; return; }
+  if (isNaN(price) || isNaN(qty) || isNaN(re)) { $("msg").textContent = "Please check the price and quantities."; return; }
   $("msg").textContent = "";
-  var qty = parseInt($("qty").value, 10);
-  data.items[code] = {
-    name: $("name").value.trim(), cat: $("cat").value.trim() || "General",
-    price: parseFloat($("price").value), qty: qty, reorder: parseInt($("reorder").value, 10)
-  };
+  data.items[code] = { name: $("name").value.trim(), cat: $("cat").value.trim() || "General", price: price, qty: qty, reorder: re };
   log(code, qty, "Initial stock");
-  save(); e.target.reset(); $("reorder").value = 5; render();
+  save(); e.target.reset(); $("reorder").value = 5; render(); toast("Added " + data.items[code].name);
 });
 
 function change(code, delta) {
   var it = data.items[code];
-  if (it.qty + delta < 0) { alert("Not enough stock."); return; }
+  if (it.qty + delta < 0) { toast("Not enough stock for " + it.name); return; }
   it.qty += delta;
-  log(code, delta, delta > 0 ? "Restock" : "Sold/removed");
+  if (delta < 0) log(code, delta, "Sold", -delta * it.price); else log(code, delta, "Restocked");
   save(); render();
 }
 function setQty(code) {
-  var v = prompt("New quantity for " + data.items[code].name + ":", data.items[code].qty);
-  if (v === null) return;
-  var n = parseInt(v, 10);
-  if (isNaN(n) || n < 0) { alert("Enter a whole number 0 or higher."); return; }
-  log(code, n - data.items[code].qty, "Manual adjustment");
-  data.items[code].qty = n; save(); render();
+  var it = data.items[code];
+  openModal("Set quantity", '<label>New quantity for ' + esc(it.name) + '<input id="mq" type="number" min="0" step="1" value="' + it.qty + '"></label>', "Save", function () {
+    var n = parseInt($("mq").value, 10);
+    if (isNaN(n) || n < 0) { toast("Enter a whole number 0 or higher"); return false; }
+    log(code, n - it.qty, "Manual adjustment"); it.qty = n; save(); render(); toast("Quantity updated");
+  });
+}
+function edit(code) {
+  var it = data.items[code];
+  openModal("Edit " + code,
+    '<form><label class="full" style="grid-column:1/-1">Name<input id="en" value="' + esc(it.name) + '"></label>' +
+    '<label>Category<input id="ec" value="' + esc(it.cat) + '"></label>' +
+    '<label>Price (₱)<input id="ep" type="number" min="0" step="0.01" value="' + it.price + '"></label>' +
+    '<label>Reorder level<input id="er" type="number" min="0" step="1" value="' + it.reorder + '"></label></form>', "Save", function () {
+    var p = parseFloat($("ep").value), r = parseInt($("er").value, 10), n = $("en").value.trim();
+    if (!n || isNaN(p) || p < 0 || isNaN(r) || r < 0) { toast("Please check the details"); return false; }
+    it.name = n; it.cat = $("ec").value.trim() || "General"; it.price = p; it.reorder = r;
+    save(); render(); toast("Product updated");
+  });
 }
 function del(code) {
-  if (!confirm("Delete " + data.items[code].name + "?")) return;
-  delete data.items[code]; save(); render();
+  var it = data.items[code];
+  openModal("Delete product?", "<p>Remove <b>" + esc(it.name) + "</b> from your inventory? This can’t be undone.</p>", "Delete", function () {
+    log(code, -it.qty, "Product deleted"); delete data.items[code]; save(); render(); toast("Deleted");
+  });
+}
+
+$("rows").addEventListener("click", function (e) {
+  var b = e.target.closest("button[data-act]"); if (!b) return;
+  var c = b.getAttribute("data-code"), a = b.getAttribute("data-act");
+  if (a === "sell") change(c, -1); else if (a === "add") change(c, 1);
+  else if (a === "set") setQty(c); else if (a === "edit") edit(c); else if (a === "del") del(c);
+});
+
+function addSample() {
+  [["NDL01", "Instant noodles", "Food", 14, 24, 10], ["SOD01", "Soda mismo", "Drinks", 20, 12, 6], ["CFE01", "3-in-1 coffee sachet", "Drinks", 8, 40, 15],
+   ["SOP01", "Bar soap", "Household", 18, 4, 5], ["CIG01", "Candy (per piece)", "Snacks", 1, 100, 30]].forEach(function (p) {
+    if (data.items[p[0]]) return;
+    data.items[p[0]] = { name: p[1], cat: p[2], price: p[3], qty: p[4], reorder: p[5] }; log(p[0], p[4], "Initial stock");
+  });
+  save(); render(); toast("Sample products added");
 }
 
 function render() {
-  var codes = Object.keys(data.items).sort();
-  var cats = {}, units = 0, total = 0, low = [];
+  var codes = Object.keys(data.items), cats = {}, units = 0, total = 0, low = [];
   codes.forEach(function (c) {
     var i = data.items[c]; cats[i.cat] = 1; units += i.qty; total += i.qty * i.price;
-    if (i.qty <= i.reorder) low.push(i.name + " (" + i.qty + " left)");
+    if (i.qty <= i.reorder) low.push(i.qty === 0 ? i.name + " (out)" : i.name + " (" + i.qty + " left)");
   });
-  $("sProducts").textContent = codes.length; $("sUnits").textContent = units; $("sValue").textContent = peso(total);
-  $("alerts").innerHTML = low.length ? '<div class="alert"><b>Low stock:</b> ' + esc(low.join(", ")) + "</div>" : "";
+  var today = new Date().toDateString(), sales = 0;
+  data.history.forEach(function (h) { if (h.amt && h.ts && new Date(h.ts).toDateString() === today) sales += h.amt; });
+  $("sProducts").textContent = codes.length; $("sUnits").textContent = units;
+  $("sValue").textContent = peso(total); $("sSales").textContent = peso(sales);
+  $("alerts").innerHTML = low.length ? '<div class="alert"><b>⚠️ Time to restock:</b><br>' + low.map(function (n) { return '<span class="chip">' + esc(n) + "</span>"; }).join("") + "</div>" : "";
 
-  var f = $("filter"), cur = f.value;
-  f.innerHTML = '<option value="">All categories</option>' + Object.keys(cats).sort().map(function (c) {
-    return '<option value="' + esc(c) + '">' + esc(c) + "</option>";
-  }).join("");
+  var f = $("filter"), cur = f.value, catNames = Object.keys(cats).sort();
+  f.innerHTML = '<option value="">All categories</option>' + catNames.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + "</option>"; }).join("");
   f.value = cats[cur] ? cur : "";
+  $("catlist").innerHTML = catNames.map(function (c) { return '<option value="' + esc(c) + '">'; }).join("");
+
+  var sort = $("sort").value;
+  codes.sort(function (a, b) {
+    var x = data.items[a], y = data.items[b];
+    if (sort === "name") return x.name.localeCompare(y.name);
+    if (sort === "low") return (x.qty - x.reorder) - (y.qty - y.reorder) || a.localeCompare(b);
+    if (sort === "value") return y.qty * y.price - x.qty * x.price;
+    return a.localeCompare(b);
+  });
 
   var term = $("search").value.trim().toLowerCase(), html = "";
   codes.forEach(function (c) {
     var i = data.items[c];
     if (f.value && i.cat !== f.value) return;
     if (term && c.toLowerCase().indexOf(term) < 0 && i.name.toLowerCase().indexOf(term) < 0) return;
-    html += '<tr class="' + (i.qty <= i.reorder ? "low" : "") + '"><td>' + esc(c) + "</td><td>" + esc(i.name) +
-      "</td><td>" + esc(i.cat) + "</td>
+    var st = i.qty === 0 ? ["out", "Out of stock"] : i.qty <= i.reorder ? ["low", "Low stock"] : ["ok", "In stock"];
+    var d = 'data-code="' + esc(c) + '"';
+    html += "<tr><td><span class=\"code\">" + esc(c) + "</span></td><td><b>" + esc(i.name) + '</b></td><td><span class="tag">' + esc(i.cat) +
+      '</span></td><td class="qty">' + i.qty + "</td><td>" + peso(i.price) + "</td><td>" + peso(i.qty * i.price) +
+      '</td><td><span class="pill ' + st[0] + '">' + st[1] + '</span></td><td class="acts">' +
+      '<button class="small teal" data-act="sell" ' + d + ' aria-label="Sell one">Sell</button>' +
+      '<button class="small ghost" data-act="add" ' + d + ' aria-label="Add one">+1</button>' +
+      '<button class="small ghost" data-act="set" ' + d + '>Set</button>' +
+      '<button class="small ghost" data-act="edit" ' + d + ' aria-label="Edit">✎</button>' +
+      '<button class="small ghost" data-act="del" ' + d + ' aria-label="Delete">✕</button></td></tr>';
+  });
+  $("rows").innerHTML = html || (codes.length
+    ? '<tr><td colspan="8"><div class="empty">No products match your search.</div></td></tr>'
+    : '<tr><td colspan="8"><div class="empty"><div class="big">🛍️</div>Your shelves are empty.<br><br><button class="small" id="sample" type="button">Add sample products</button></div></td></tr>');
+  var sb = $("sample"); if (sb) sb.onclick = addSample;
+
+  $("log").innerHTML = data.history.slice(0, 10).map(function (h) {
+    var when = h.ts ? new Date(h.ts).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : (h.t || "");
+    return "<tr><td>" + esc(when) + "</td><td><b>" + esc(h.name || h.code) + '</b> <span class="code">' + esc(h.code) + '</span></td><td class="chg ' +
+      (h.change >= 0 ? "up" : "dn") + '">' + (h.change > 0 ? "+" : "") + h.change + "</td><td>" + esc(h.note) + "</td></tr>";
+  }).join("") || '<tr><td><div class="empty">No movements yet.</div></td></tr>';
+}
+
+$("search").addEventListener("input", render);
+$("filter").addEventListener("change", render);
+$("sort").addEventListener("change", render);
+$("csv").addEventListener("click", function () {
+  var q = function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; };
+  var rows = ["code,name,category,price,qty,reorder"];
+  Object.keys(data.items).forEach(function (c) {
+    var i = data.items[c]; rows.push([q(c), q(i.name), q(i.cat), i.price, i.qty, i.reorder].join(","));
+  });
+  var text = rows.join("\n");
+  openModal("Export CSV", '<p style="margin-top:0;font-size:.9rem">Copy this and paste it into Excel, Google Sheets or Notes.</p><textarea id="csvt" readonly>' + esc(text) + "</textarea>", "Copy", function () {
+    var t = $("csvt"); t.select();
+    try { navigator.clipboard.writeText(text).then(function () { toast("Copied!"); }, function () { document.execCommand("copy"); toast("Copied!"); }); }
+    catch (e) { try { document.execCommand("copy"); toast("Copied!"); } catch (e2) { toast("Select the text and copy it"); return false; } }
+  });
+});
+
+/* Theme toggle */
+function applyTheme(t) {
+  document.documentElement.setAttribute("data-theme", t); $("theme").textContent = t === "dark" ? "☀️" : "🌙";
+  try { localStorage.setItem("inv_theme", t); } catch (e) {}
+}
+(function () {
+  var t = null; try { t = localStorage.getItem("inv_theme"); } catch (e) {}
+  if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  applyTheme(t);
+})();
+$("theme").onclick = function () { applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"); };
+
+render();
+</script>
+</body>
+</html>
